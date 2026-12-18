@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { appendDuplicateReview, archiveMatchesFilters, candidateMatchesQueue, confirmationPresentation, duplicateReviewPresentation, eventMatchesQueue, eventTimingState, locationPresentation, matchSummary, nextReviewId, refreshEmptyState, sourceChangeRows, statusSummary, validateEventDraft } from "../admin/events/core.js";
+import { appendDuplicateReview, archiveMatchesFilters, candidateMatchesQueue, confirmationPresentation, duplicateReviewPresentation, eventMatchesQueue, needsEndReview, reviewEvidence, eventTimingState, locationPresentation, matchSummary, nextReviewId, refreshEmptyState, sourceChangeRows, statusSummary, validateEventDraft } from "../admin/events/core.js";
 
 const valid = {
   title: "Beach Cleanup", beachId: "gulf-shores-public-beach", venue: "Gulf Place",
@@ -172,4 +172,43 @@ test("event writes use per-record locks and conditional revisions", async () => 
   assert.match(source, /"If-Match":event\.revision/);
   assert.match(source, /error\.status===412/);
   assert.match(source, /current event has been refreshed; review it before retrying/);
+});
+
+test("past-date review uses Central midnight and does not infer an end or alter a record", () => {
+  const event = Object.freeze({status:"pendingReview",startAt:"2026-12-18T05:50:00Z",endTimeUnavailable:true});
+  assert.equal(eventMatchesQueue(event,"pastReview",new Date("2026-12-18T05:59:00Z")),false);
+  const now = new Date("2026-12-18T06:00:00Z");
+  assert.equal(eventMatchesQueue(event,"pastReview",now),true);
+  assert.equal(eventMatchesQueue(event,"new",now),true);
+  for (const status of ["approved","published","disregarded","expired","completed","cancelled"])
+    assert.equal(needsEndReview({...event,status},now),false);
+  assert.equal(needsEndReview({...event,archivedAt:"2026-12-17"},now),false);
+  assert.equal(needsEndReview({...event,startAt:"invalid"},now),false);
+  assert.equal(needsEndReview({...event,startAt:"2026-12-17",allDay:true},now),true);
+  assert.equal(needsEndReview({...event,endAt:"2026-12-18T07:00:00Z",endTimeUnavailable:false},now),false);
+  assert.equal(needsEndReview({...event,sourceFacts:{sourceStatus:"postponed"}},now),true);
+  assert.equal(needsEndReview({...event,startAt:"2026-07-01T04:55:00Z"},new Date("2026-07-01T05:00:00Z")),true);
+});
+
+test("distinguishes the assigned beach from conflicting venue evidence", () => {
+  const event = {beachId:"pavilion",location:{classification:"beachSpecific",exactAssignmentSupported:true,
+    proposedBeachId:"pavilion",conflicts:[]}, normalizationWarnings:["Imported HTML was normalized"],attentionFlags:["normalizationWarning"]};
+  assert.equal(reviewEvidence(event).formattingOnly,true);
+  const conflict = reviewEvidence({...event,venue:"Pier",location:{...event.location,proposedBeachId:"pier"}});
+  assert.match(conflict.precision,/Verify venue/);
+  assert.match(conflict.conflicts,/pier/);
+  assert.equal(conflict.formattingOnly,false);
+  for(const change of [{location:undefined},{matchConfidence:"ambiguous"},{possibleDuplicateOf:"other"},{sourceChange:{}},
+    {sourceRevision:"new",reviewedSourceRevision:"old"},{attentionFlags:["normalizationWarning","possibleDuplicate"]},
+    {normalizationWarnings:["Imported HTML was normalized","Uncertain end time"]}])
+    assert.equal(reviewEvidence({...event,...change}).formattingOnly,false);
+  assert.equal(eventMatchesQueue(event,"normalizationWarning"),true);
+});
+
+test("a conflict stays visible in the queue even without an explicit review flag", () => {
+  const event = {beachId:"pavilion", location:{classification:"beachSpecific",proposedBeachId:"pier",exactAssignmentSupported:true}};
+  assert.match(matchSummary(event), /^Verify venue and beach assignment/);
+  assert.doesNotMatch(matchSummary(event), /^At this beach/);
+  assert.equal(reviewEvidence({...event, beachId:"pier", sourceFacts:{sourceStatus:"postponed"},
+    normalizationWarnings:["Imported HTML was normalized"]}).formattingOnly,false);
 });
