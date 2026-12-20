@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "mode": "synthetic-staging-only",
+  "fixtureOnly": true,
+  "comparisonOnly": true,
+  "automaticFailoverEnabled": false,
+  "passed": true,
+  "comparison": {
+    "schemaVersion": 1,
+    "mode": "shadow",
+    "source": "AlertBaldwin",
+    "status": "unconfirmed",
+    "coverage": "regional",
+    "primaryFlag": "yellow",
+    "purpleFlag": null,
+    "issuedAt": "2030-01-02T13:20:00.000Z",
+    "receivedAt": "2030-01-02T13:25:00.000Z",
+    "comparedAt": "2030-01-02T13:30:00.000Z",
+    "cities": [
+      {
+        "city": "Gulf Shores",
+        "status": "unconfirmed"
+      },
+      {
+        "city": "Orange Beach",
+        "status": "unconfirmed"
+      }
+    ],
+    "automaticFailoverEnabled": false
+  },
+  "comparisons": {
+    "missing": {
+      "schemaVersion": 1,
+      "mode": "shadow",
+      "source": "AlertBaldwin",
+      "status": "missing",
+      "coverage": "regional",
+      "primaryFlag": null,
+      "purpleFlag": null,
+      "issuedAt": null,
+      "receivedAt": null,
+      "comparedAt": "2030-01-02T13:30:00.000Z",
+      "cities": [
+        {
+          "city": "Gulf Shores",
+          "status": "unavailable"
+        },
+        {
+          "city": "Orange Beach",
+          "status": "unavailable"
+        }
+      ],
+      "automaticFailoverEnabled": false
+    },
+    "replayConflict": {
+      "schemaVersion": 1,
+      "mode": "shadow",
+      "source": "AlertBaldwin",
+      "status": "conflict",
+      "coverage": "regional",
+      "primaryFlag": null,
+      "purpleFlag": null,
+      "issuedAt": "2030-01-02T13:10:00.000Z",
+      "receivedAt": "2030-01-02T13:15:00.000Z",
+      "comparedAt": "2030-01-02T13:30:00.000Z",
+      "cities": [
+        {
+          "city": "Gulf Shores",
+          "status": "unconfirmed"
+        },
+        {
+          "city": "Orange Beach",
+          "status": "unconfirmed"
+        }
+      ],
+      "automaticFailoverEnabled": false
+    },
+    "cityConflict": {
+      "schemaVersion": 1,
+      "mode": "shadow",
+      "source": "AlertBaldwin",
+      "status": "conflict",
+      "coverage": "regional",
+      "primaryFlag": "yellow",
+      "purpleFlag": null,
+      "issuedAt": "2030-01-02T13:20:00.000Z",
+      "receivedAt": "2030-01-02T13:25:00.000Z",
+      "comparedAt": "2030-01-02T13:30:00.000Z",
+      "cities": [
+        {
+          "city": "Gulf Shores",
+          "status": "unconfirmed"
+        },
+        {
+          "city": "Orange Beach",
+          "status": "conflict"
+        }
+      ],
+      "automaticFailoverEnabled": false
+    },
+    "cityUnavailable": {
+      "schemaVersion": 1,
+      "mode": "shadow",
+      "source": "AlertBaldwin",
+      "status": "unconfirmed",
+      "coverage": "regional",
+      "primaryFlag": "yellow",
+      "purpleFlag": null,
+      "issuedAt": "2030-01-02T13:20:00.000Z",
+      "receivedAt": "2030-01-02T13:25:00.000Z",
+      "comparedAt": "2030-01-02T13:30:00.000Z",
+      "cities": [
+        {
+          "city": "Gulf Shores",
+          "status": "unconfirmed"
+        },
+        {
+          "city": "Orange Beach",
+          "status": "unavailable"
+        }
+      ],
+      "automaticFailoverEnabled": false
+    },
+    "stale": {
+      "schemaVersion": 1,
+      "mode": "shadow",
+      "source": "AlertBaldwin",
+      "status": "stale",
+      "coverage": "regional",
+      "primaryFlag": null,
+      "purpleFlag": null,
+      "issuedAt": "2030-01-02T13:20:00.000Z",
+      "receivedAt": "2030-01-02T13:25:00.000Z",
+      "comparedAt": "2030-01-02T14:21:00.000Z",
+      "cities": [
+        {
+          "city": "Gulf Shores",
+          "status": "unavailable"
+        },
+        {
+          "city": "Orange Beach",
+          "status": "unavailable"
+        }
+      ],
+      "automaticFailoverEnabled": false
+    },
+    "invalid": {
+      "schemaVersion": 1,
+      "mode": "shadow",
+      "source": "AlertBaldwin",
+      "status": "invalid",
+      "coverage": "regional",
+      "primaryFlag": null,
+      "purpleFlag": null,
+      "issuedAt": null,
+      "receivedAt": null,
+      "comparedAt": "2030-01-02T13:30:00.000Z",
+      "cities": [
+        {
+          "city": "Gulf Shores",
+          "status": "unavailable"
+        },
+        {
+          "city": "Orange Beach",
+          "status": "unavailable"
+        }
+      ],
+      "automaticFailoverEnabled": false
+    }
+  },
+  "checks": [
+    {
+      "name": "missing",
+      "passed": true
+    },
+    {
+      "name": "accepted",
+      "passed": true
+    },
+    {
+      "name": "duplicate",
+      "passed": true
+    },
+    {
+      "name": "same-issuance-conflict",
+      "passed": true
+    },
+    {
+      "name": "sticky-conflict",
+      "passed": true
+    },
+    {
+      "name": "out-of-order",
+      "passed": true
+    },
+    {
+      "name": "stale-candidate",
+      "passed": true
+    },
+    {
+      "name": "invalid-template",
+      "passed": true
+    },
+    {
+      "name": "invalid-auth",
+      "passed": true
+    },
+    {
+      "name": "stale-auth",
+      "passed": true
+    },
+    {
+      "name": "cross-central-day-auth",
+      "passed": true
+    },
+    {
+      "name": "newer-accepted",
+      "passed": true
+    },
+    {
+      "name": "unknown-purple",
+      "passed": true
+    },
+    {
+      "name": "primary-conflict",
+      "passed": true
+    },
+    {
+      "name": "city-unavailable",
+      "passed": true
+    },
+    {
+      "name": "city-source-unknown",
+      "passed": true
+    },
+    {
+      "name": "city-source-stale",
+      "passed": true
+    },
+    {
+      "name": "stale-comparison",
+      "passed": true
+    },
+    {
+      "name": "invalid-comparison",
+      "passed": true
+    }
+  ]
+}
